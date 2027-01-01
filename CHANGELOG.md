@@ -3,6 +3,12 @@
 Each section is a version of the mod, the `version` in `mod.json`. The release workflow copies the
 section of a tagged version into the release notes.
 
+## 1.2.0
+
+- **Once per battle** on a skill the game allows once per battle and whose text does not say so. In the
+  game that is Vitality Smite. A mod's own skill with the rule gets it too.
+- **Fighters only** on Berserker, which does nothing for another class.
+
 ## 1.1.0
 
 - The line is read at each hover from the loader's `rq.combat.rules` (loader 2.44.0), not from

@@ -1,7 +1,7 @@
 # Better Explained
 
-Adds a short line to a skill's hover text that says whether the skill can land a critical hit, stun
-or poison, and whether it ignores accuracy.
+Adds short lines to a skill's hover text that say whether the skill can land a critical hit, stun or
+poison, whether it ignores accuracy, and the limits the game's own text leaves out.
 
 ## Explaning Lia Lightning Dragon
 
@@ -21,6 +21,19 @@ and, for a skill that always hits:
 Ignores accuracy
 ```
 
+A skill the game allows once per battle, when its own text does not say so, as for **Vitality Smite**:
+
+```text
+Once per battle
+```
+
+and **Berserker**, which does nothing for any other class, though the character creator sells it to
+all of them:
+
+```text
+Fighters only
+```
+
 - **Can Poison** means the skill has its own poison chance. **Can Poison (coat)** means it poisons
   only when the attacker's weapon or **Poison Effect** supplies the poison, as for most physical
   attacks.
@@ -28,9 +41,9 @@ Ignores accuracy
   critical chance the game sets to 0 (a damage multiplier above 150, or Assassinate). The game
   still raises it in two cases: an attacker with **Low Blow** against a man or a Guy Monster, on
   half the attacks, and an enemy's attack while Kojika Yamanaka is in the party.
-- The line appears on physical attacks and on the few special skills that stun or poison. Magic,
-  support skills and abilities (yellow and white skills such as Counter or Poison Effect) get no
-  line, since they do not roll a hit of their own.
+- The first line appears on physical attacks and on the few special skills that stun or poison. Magic,
+  support skills and abilities (yellow and white skills such as Counter or Poison Effect) do not get
+  it, since they do not roll a hit of their own.
 
 Examples: **Melee Attack** says Can Crit / Can Stun / Can Poison (coat). Copandon's **Fortune** says
 Can Crit (sometimes) / Can't Stun / Can Poison (coat) and Ignores accuracy (with Copandon Dot QoL it
@@ -48,7 +61,9 @@ Nothing. It only changes text.
 
 The line is read at each hover from the loader's rules (`rq.combat.rules`), so a mod that changes
 what a skill can do with `rq.combat.set_rules`, as Copandon Dot QoL does for Fortune, is shown right
-without anything more. A skill changed with `rq.skill.patch` is shown as it is then. Any other mod
+without anything more. A skill changed with `rq.skill.patch` is shown as it is then: with
+[Healers QoL](https://github.com/RQ-Modding/healers-qol), Vitality Smite is no longer once per battle
+and the line goes. Any other mod
 that changes skill hover text works beside it; load order decides whose text comes last.
 
 ## Install
@@ -67,6 +82,8 @@ code (`戦闘関係.jaf`), and what mods set:
 | Stun | Physical attacks can, except Assassinate (120), Fortune (448) and Leazas' Lightning Dragon (152) (`衝撃計算`). Also skills with function 59, and skills 149, 183, 422 and 507. |
 | Poison | Skills with their own poison rate in `毒計算` say Can Poison. Other physical attacks except Assassinate say Can Poison (coat): `毒計算` still runs, and weapon 118 or Poison Effect (264) fills the rate. |
 | Accuracy | Ignores accuracy for function 56 or 79. |
+| Once per battle | The skill's own field (`同一戦闘一度のみ技`), read with `rq.skill.get`. Full Power Slash, Mirage Sword, Target Crush, Brutal Attack and Sleep have it too and say so themselves. |
+| Fighters only | Berserker (273): the game's fight looks for class 1 before it rolls. |
 
 ## License
 
